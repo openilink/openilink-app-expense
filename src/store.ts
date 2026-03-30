@@ -71,6 +71,11 @@ export class Store {
         created_at      TEXT NOT NULL DEFAULT (datetime('now'))
       );
     `);
+
+    // 为常用查询组合创建索引，加速按用户+日期的筛选
+    this.db.exec(`
+      CREATE INDEX IF NOT EXISTS idx_expenses_user ON expenses(installation_id, user_id, date);
+    `);
   }
 
   // ─── 安装记录操作 ──────────────────────────────────────

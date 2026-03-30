@@ -115,8 +115,9 @@ function createHandlers(store?: Store): Map<string, ToolHandler> {
       expenses = store.listExpensesByMonth(ctx.installationId, ctx.userId, String(month));
       title = `${month} 的支出记录`;
     } else if (count) {
-      const n = Number(count);
-      if (isNaN(n) || n <= 0) return "错误：count 必须是正整数";
+      // 限制最大查询条数为 100，防止一次性拉取过多数据
+      const n = Math.min(Number(count) || 20, 100);
+      if (n <= 0) return "错误：count 必须是正整数";
       expenses = store.listRecentExpenses(ctx.installationId, ctx.userId, n);
       title = `最近 ${n} 条支出记录`;
     } else {
