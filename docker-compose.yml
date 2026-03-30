@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  expense:
+    build: .
+    container_name: openilink-app-expense
+    restart: unless-stopped
+    ports:
+      - "8095:8095"
+    environment:
+      - HUB_URL=${HUB_URL}
+      - BASE_URL=${BASE_URL}
+      - DB_PATH=/data/expense.db
+      - PORT=8095
+    volumes:
+      - expense-data:/data
+
+volumes:
+  expense-data:

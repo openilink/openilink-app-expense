@@ -1,0 +1,1 @@
+{"version":3,"file":"manifest.js","sourceRoot":"","sources":["../../src/hub/manifest.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AAoBH,aAAa;AACb,MAAM,CAAC,MAAM,QAAQ,GAAgB;IACnC,IAAI,EAAE,SAAS;IACf,IAAI,EAAE,MAAM;IACZ,IAAI,EAAE,IAAI;IACV,WAAW,EAAE,iCAAiC;IAC9C,MAAM,EAAE,CAAC,SAAS,CAAC;IACnB,aAAa,EAAE,EAAE;IACjB,KAAK,EAAE,eAAe;CACvB,CAAC"}
